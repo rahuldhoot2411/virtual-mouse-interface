@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Logs — Virtual Mouse</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: #fff; min-height: 100vh; }
+    .navbar {
+      background: #1a1a2e; border-bottom: 1px solid #2a2a4a;
+      padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .navbar h1 { font-size: 18px; color: #a69fff; }
+    .back {
+      background: transparent; border: 1px solid #6c63ff; color: #a69fff;
+      padding: 7px 16px; border-radius: 8px; font-size: 13px; text-decoration: none;
+    }
+    .back:hover { background: #594edd; color: #fff; }
+    .container { max-width: 760px; margin: 50px auto; padding: 0 24px; }
+    h2 { font-size: 20px; margin-bottom: 6px; }
+    .subtitle { color: #aaa; font-size: 13px; margin-bottom: 28px; }
+    .log-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 18px; background: #1a1a2e; border: 1px solid #2a2a4a;
+      border-radius: 8px; margin-bottom: 8px; font-size: 13px;
+    }
+    .log-action { color: #a69fff; font-weight: 500; }
+    .log-time   { color: #aaa; }
+    .no-logs    { color: #aaa; font-size: 14px; padding: 20px 0; text-align: center; }
+    body { overflow-wrap: anywhere; }
+    .navbar, .gesture-row, .log-item { gap: 12px; }
+    .gesture-action, .log-time { text-align: right; }
+    .card, .navbar span { min-width: 0; }
+    @media (max-width: 560px) {
+      .navbar { padding: 14px 16px; flex-wrap: wrap; }
+      .navbar span { order: 1; width: 100%; }
+      .container { margin: 24px auto; padding: 0 16px; }
+      .cards { grid-template-columns: 1fr; }
+      .launch-card, .card, .gesture-guide { padding: 18px; }
+      .launch-btn { padding: 14px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>Activity Logs</h1>
+    <a href="/dashboard" class="back">Back to dashboard</a>
+  </div>
+  <div class="container">
+    <h2>Your gesture history</h2>
+    <div class="subtitle">Last 50 recorded actions — {{ username }}</div>
+
+    {% if logs %}
+      {% for log in logs %}
+        <div class="log-item">
+          <span class="log-action">{{ log.action_type }}</span>
+          <span class="log-time">{{ log.logged_at }}</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="no-logs">No activity logged yet. Launch the virtual mouse to start.</div>
+    {% endif %}
+  </div>
+</body>
+</html>
